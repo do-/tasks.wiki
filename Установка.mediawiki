@@ -6,6 +6,7 @@
 
 Для установки приложения tasks требуется:
 * [https://nodejs.org/en/ node.js] версии не ниже 10;
+* [http://nginx.org/ nginx] версии не ниже 1.12;
 * доступ к [https://www.postgresql.org/ PostgreSQL] версии не ниже 9.5;
 * доступ к любому SMTP-серверу.
 
