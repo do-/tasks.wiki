@@ -84,30 +84,31 @@
 
 Сделать файл доступным на чтение пользователю, от имени которого будет работать сервер приложения (в норме это <code>www-data</code>).
 
-===Установка сервиса FastCGI===
+===Установка сервиса===
 
-Перейти в директорию <code>back</code>, выполнить команду
+Создать в директории <code>/lib/systemd/system</code> описание сервиса <code>tasks.service</code> со следующим содержимым:
 
- {...путь...}/perl -I{...путь...}/dia -MDia::Install -e service
+ [Unit]
+ Description=tasks service
+ 
+ [Service]
+ ExecStart=/bin/sh -c '/usr/bin/node /var/projects/tasks/back/lib/index.js >> /var/projects/tasks/back/logs/js.log 2>&1'
+ WorkingDirectory=/var/projects/tasks/back/lib
+ Restart=always
+ RestartSec=10
+ 
+ [Install]
+ WantedBy=multi-user.target
 
-В результате должен быть создан файл <code>/etc/init.d/tasks</code>, пригодный для запуска с параметрами status, start, stop, и restart, что обеспечивает управление FastCGI-сервером tasks.
+После чего прописать его в системе командой
 
-Если на данной машине протокол ошибок должен писаться в файл, отличный от back/logs/error.log — отредактировать значение переменной <code>LOG_PATH</code>.
+ systemctl enable tasks.service
 
-Запустить сервис командой start. Проверить:
-* что запуск окончен сообщением <code>[OK]</code>;
-* что команда <code>ps ax | grep tasks</code> покажет '''1 + fcgi/processes''' строк tasks (не считая строки с grep);
-* что в <code>LOG_PATH</code> запротоколирован успешный запуск основного процесса без фатальных ошибок.
+Теперь можно запустить сервис
 
-Прописать <code>/etc/init.d/tasks</code> для автоматического запуска.
+ systemctl start tasks.service
 
-Настроить logrotate для <code>LOG_PATH</code> с перезапуском сервера командой restart.
-
-'''Внимание!''' В директорию <code>back/logs</code> должен писаться не только <code>error.log</code> от имени fcgi-демона, но и <code>rq.log</code> от имени nginx. Само по себе это логирование описано в <code>app.conf</code>, конфигурировать его не требуется. Однако важно:
-* открыть директорию <code>back/logs</code> на запись для nginx;
-* если пересоздавать файлы от имени logrotate, то тоже давать писать в них nginx'у.
-
-То есть либо запускать fcgi-сервис и nginx от имени одного пользователя, либо использовать маску 0666.
+и читать <code>/var/projects/tasks/back/logs/js.log</code> на предмет ошибок.
 
 ===Фронтальный Web-сервер===
 
