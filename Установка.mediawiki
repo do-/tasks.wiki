@@ -23,8 +23,8 @@
 Среда сборки (см. [[Разработка]]) и сервер приложения могут быть:
 * совмещены: тогда на той же машине 
 ** должны быть установлены 
-*** <code>[https://git-scm.com/downloads git]</code> 
-*** <code>[https://gruntjs.com/getting-started grunt]</code>,
+*** [https://git-scm.com/downloads git] 
+*** [https://gruntjs.com/getting-started grunt]
 ** и в директорию приложения должен быть склонирован ([https://git-scm.com/docs/git-clone#git-clone---recurse-submodulesltpathspec вместе с подмодулями]) настоящий [https://github.com/do-/tasks.git репозиторий]; 
 * либо разделены (и администратор волен в выборе средства синхронизации директорий).
 
