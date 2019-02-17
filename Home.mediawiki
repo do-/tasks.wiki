@@ -1,6 +1,9 @@
 <code>tasks</code> — это небольшое web-приложение, предназначенное для ведения списка проектных задач небольшого коллектива, разработанное на базе
 
-* [https://github.com/do-/dia.pm Dia.pm]
+* серверная часть:
+** [https://github.com/do-/dia.js Dia.js] (основная ветвь)
+** [https://github.com/do-/dia.pm Dia.pm] (ветвь [https://github.com/do-/tasks/tree/perl perl])
+* клиентская часть:
 * [https://github.com/do-/elu.js elu.js]
 * [http://w2ui.com/web/ w2ui]
 
