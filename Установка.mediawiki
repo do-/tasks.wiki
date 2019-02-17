@@ -25,7 +25,7 @@
 ** должны быть установлены 
 *** <code>[https://git-scm.com/downloads git]</code> 
 *** <code>[https://gruntjs.com/getting-started grunt]</code>,
-** и в директорию приложения должен быть склонирован ([https://git-scm.com/docs/git-clone#git-clone---recurse-submodulesltpathspec вместе с подмодулями]) настоящий репозиторий; 
+** и в директорию приложения должен быть склонирован ([https://git-scm.com/docs/git-clone#git-clone---recurse-submodulesltpathspec вместе с подмодулями]) настоящий [https://github.com/do-/tasks.git репозиторий]; 
 * либо разделены (и администратор волен в выборе средства синхронизации директорий).
 
 ==Настройка параметров==
