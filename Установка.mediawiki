@@ -108,64 +108,12 @@
 
  systemctl start tasks.service
 
-и читать <code>/var/projects/tasks/back/logs/js.log</code> на предмет ошибок.
+и читать <code>/var/projects/tasks/back/logs/js.log</code>. В норме:
+* каждая строка должна начинаться с метки времени в формате ISO (кроме первой -- в формате js)
+* ошибок быть не должно;
+* последняя строка должна содержать текст <code>tasks app is listening to HTTP at</code>.
 
 ===Фронтальный Web-сервер===
-
-==== Обновление версии nginx ====
-
-Описанное в данном разделе следует произвести, если версия nginx, установленная на сервере, ниже 1.12.
-
-Остановить nginx:
- 
- /etc/init.d/nginx stop
-
-Сохранить (скопировать) <code>/etc/nginx</code> в новую директорию.
-
-Получить ключ репозитория:
-
- wget https://nginx.ru/keys/nginx_signing.key
-
-Установить ключ репозитория:
-
- apt-key add nginx_signing.key
-
-В <code>/etc/apt/sources.list</code> должны быть строки:
-
-* для Debian 7.x (wheezy)
-
- deb http://nginx.org/packages/debian/ wheezy nginx
- deb-src http://nginx.org/packages/debian/ wheezy nginx
-
-* для Debian 8.x (jessie)
-
- deb http://nginx.org/packages/debian/ jessie nginx
- deb-src http://nginx.org/packages/debian/ jessie nginx
-
-Обновить список пакетов:
-
- apt-get update
-
-Удалить старый nginx:
-
- apt-get purge nginx
- apt-get purge nginx-common
-
-Установить новый nginx:
-
- apt-get install nginx
-
-Остановить (уже новый) nginx:
- 
- /etc/init.d/nginx stop
-
-Стереть (а лучше переместить в временный буфер) <code>/etc/nginx</code>, записать ранее сохранённую конфигурацию поверх, проверить результат:
-
- nginx -t
-
-Пока возникают ошибки (в норме их быть не должно сразу) — отлаживать конфигурацию. Если ошибок нет — запустить nginx:
-
- /etc/init.d/nginx start
 
 ==== Конфигурация ====
 
@@ -181,14 +129,9 @@
 
 Дописать в раздел http глобальной конфигурации nginx фрагмент
 
- upstream tasks_fcgi {
-  server   127.0.0.1:9010;
-  keepalive 15;
+ upstream tasks_node {
+  server   127.0.0.1:9010;  # ВНИМАНИЕ!!! сюда нужно прописать порт из раздела listen back/conf/elud.json
  }
-
-'''Внимание!''' Если порт FCGI-сервера был изменён (см. "Настройка параметров" выше) — прописать его значение вместо 9010.
-
-Значение <code>keepalive</code> должно соответствовать числу процессов FastCGI-сервера (<code>fcgi.processes</code> в <code>elud.json</code>, по умолчанию 15).
 
 ===== Файл виртуального сервера =====
 
