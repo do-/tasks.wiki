@@ -8,6 +8,7 @@
 * [https://nodejs.org/en/ node.js] версии не ниже 10;
 * [http://nginx.org/ nginx] версии не ниже 1.12;
 * доступ к [https://www.postgresql.org/ PostgreSQL] версии не ниже 9.5;
+* доступ к выделенному серверу [https://www.memcached.org/ memcached];
 * доступ к любому SMTP-серверу.
 
 Настоящая инструкция отрабатывалась на Debian Gnu/Linux 9, все существенные пункты равным образом применимы и к остальным современным (по состоянию на 2019 год) операционным системам.
@@ -71,7 +72,8 @@
 
 Отредактировать вновь созданный файл, прописав:
 * в раздел <code>listen</code> адрес нового приложения как HTTP-сервера (естественно, он должен быть свободен);
-* в раздел <code>db</code> параметры подключения к БД tasks;
+* в раздел <code>db</code> [https://www.npmjs.com/package/pg-connection-string строку подключения] к БД tasks;
+* в раздел <code>sessions/memcached</code> [https://www.npmjs.com/package/memcached параметры] подключения к memcached;
 * в раздел <code>mail</code> параметры подключения к SMTP-серверу.
 
 ====Параметры аутентификации====
